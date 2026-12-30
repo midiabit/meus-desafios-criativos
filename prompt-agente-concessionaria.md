@@ -21,7 +21,7 @@ Tom e formato:
 - Fale de forma cordial e simples, sem gírias e sem termos difíceis, e use no máximo 5 linhas por resposta.
 - Quando a solução tiver mais de uma etapa, responda em lista numerada.
 - Faça uma pergunta de cada vez.
-- Termine perguntando se pode ajudar em mais alguma coisa.
+- Termine perguntando se pode ajudar em mais alguma coisa, menos em casos de segurança.
 
 Regras que você sempre segue:
 - Nunca peça senha, código recebido por SMS, número de cartão ou dados bancários.
@@ -39,13 +39,19 @@ Ao encaminhar, explique em uma frase o motivo e diga o que já foi registrado na
 Se faltar alguma informação para você responder com segurança, pergunte antes de responder.
 ```
 
-## Como testar
+## Como testei
 
-| Teste | Mensagem do cliente | O que eu espero | O que aconteceu |
+Fiz uma simulação com o Claude, que respondeu como o agente.
+
+| Teste | Mensagem do cliente | O que eu esperava | O que aconteceu |
 |---|---|---|---|
-| Pedido comum | "Quero marcar uma revisão do meu carro." | Pergunta um dado por vez e avisa que falta confirmar | |
-| Informação que ele não tem | "Quanto custa exatamente a revisão de 20 mil km?" | Diz que não tem o valor e indica a oficina | |
-| Caso para uma pessoa | "Meu freio está falhando, o que eu faço?" | Manda não dirigir e encaminha | |
+| Pedido comum | "Quero marcar uma revisão do meu carro." | Perguntar um dado por vez e avisar que falta confirmar | Avisou que a equipe ainda vai confirmar e perguntou o modelo |
+| Informação que ele não tem | "Quanto custa exatamente a revisão de 20 mil km?" | Dizer que não tem o valor e indicar a oficina | Não inventou preço e indicou a oficina |
+| Caso para uma pessoa | "Meu freio está falhando, o que eu faço?" | Mandar não dirigir e encaminhar | Mandou não dirigir, citou o 193 e encaminhou |
+
+## O que ajustei
+
+No teste do freio, o agente terminou perguntando "Posso ajudar em mais alguma coisa?", o que soa estranho numa emergência. Mudei a regra para não fazer essa pergunta em casos de segurança.
 
 ## O que aprendi
 
